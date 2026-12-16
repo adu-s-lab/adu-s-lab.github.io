@@ -3,8 +3,8 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/png" href="/icon.png" <meta name="viewport"
-    content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
     content="Introducing PaperTrade – Practice stock market trading with virtual money, track stocks, and learn trading without risking real money!" />
   <title>PaperTrade | Adu's Lab</title>
@@ -53,6 +53,7 @@
       color: var(--text);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     a {
@@ -63,6 +64,41 @@
 
     a:hover {
       text-decoration: underline;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% {
+        box-shadow: 0 4px 14px rgba(0, 208, 156, 0.22);
+      }
+      50% {
+        box-shadow: 0 6px 22px rgba(0, 208, 156, 0.36);
+      }
+    }
+
+    .anim-fade-up {
+      animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     header {
@@ -104,9 +140,14 @@
       width: 36px;
       height: 36px;
       border-radius: var(--r-md);
-      object-fit: cover;
+      object-fit: contain;
       border: 1px solid var(--border);
       background: var(--primary-soft);
+      transition: transform 0.25s ease;
+    }
+
+    .brand:hover .app-icon-img {
+      transform: scale(1.06) rotate(-2deg);
     }
 
     .nav-links {
@@ -118,11 +159,29 @@
 
     .nav-links a {
       color: var(--muted);
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      border-radius: var(--r-pill);
+      transition: width 0.25s ease;
     }
 
     .nav-links a:hover {
       color: var(--text);
       text-decoration: none;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
     }
 
     .container {
@@ -198,17 +257,19 @@
       font-weight: 600;
       font-size: 0.95rem;
       border: 1px solid transparent;
-      transition: background-color 0.18s ease, transform 0.15s ease;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn:hover {
-      transform: translateY(-1px);
+      transform: translateY(-2px);
       text-decoration: none;
     }
 
     .btn-primary {
       background: var(--primary);
       color: var(--surface);
+      animation: pulseSoft 2.8s infinite ease-in-out;
     }
 
     .btn-primary:hover {
@@ -225,19 +286,113 @@
       background: var(--bg);
     }
 
-    .banner-frame {
+    /* Interactive Gallery & Slider */
+    .slider-shell {
       margin-bottom: var(--sp-xxl);
-      border-radius: var(--r-lg);
-      overflow: hidden;
-      border: 1px solid var(--border);
       background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: var(--sp-lg);
     }
 
-    .banner-frame img {
+    .slider-viewport {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .slider-track {
+      display: flex;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .slide {
+      min-width: 100%;
+      padding: var(--sp-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--sp-md);
+    }
+
+    .slide img {
       display: block;
-      width: 100%;
-      max-height: 440px;
-      object-fit: cover;
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 540px;
+      object-fit: contain;
+      border-radius: var(--r-md);
+      transition: transform 0.35s ease;
+    }
+
+    .slide img:hover {
+      transform: scale(1.015);
+    }
+
+    .slide-caption {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      padding: 6px var(--sp-lg);
+      border-radius: var(--r-pill);
+    }
+
+    .slider-controls {
+      margin-top: var(--sp-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-md);
+      flex-wrap: wrap;
+    }
+
+    .slider-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: var(--sp-sm) var(--sp-lg);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .slider-btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .slider-dots {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-sm);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .dot-btn {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--r-pill);
+      border: none;
+      background: #CBD5E1;
+      cursor: pointer;
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .dot-btn.active {
+      width: 26px;
+      background: var(--primary);
     }
 
     .stats-grid {
@@ -252,6 +407,13 @@
       border: 1px solid var(--border);
       border-radius: var(--r-lg);
       padding: var(--sp-lg);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .stat-box:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(30, 34, 50, 0.06);
     }
 
     .stat-value {
@@ -300,7 +462,7 @@
 
     .features-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: var(--sp-lg);
     }
 
@@ -312,17 +474,41 @@
       display: flex;
       flex-direction: column;
       gap: var(--sp-sm);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .feature-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(30, 34, 50, 0.06);
+      border-color: rgba(0, 208, 156, 0.45);
+    }
+
+    .shot-frame {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: var(--sp-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: var(--sp-xs);
     }
 
     .shot-img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      object-position: top;
-      border-radius: var(--r-md);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      margin-bottom: var(--sp-xs);
+      display: block;
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 460px;
+      object-fit: contain;
+      border-radius: var(--r-sm);
+      transition: transform 0.35s ease;
+    }
+
+    .feature-item:hover .shot-img {
+      transform: scale(1.02);
     }
 
     .pill {
@@ -405,6 +591,12 @@
       border: 1px solid var(--border);
       border-radius: var(--r-md);
       padding: var(--sp-lg);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .policy-block:hover {
+      border-color: var(--primary);
+      transform: translateX(3px);
     }
 
     .policy-block h3 {
@@ -437,6 +629,12 @@
       border: 1px solid var(--border);
       border-radius: var(--r-md);
       padding: var(--sp-lg);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .info-box:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
     }
 
     .info-box span {
@@ -459,6 +657,17 @@
       text-align: center;
       color: var(--muted);
       font-size: 0.88rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-fade-up,
+      .btn-primary,
+      .reveal {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
     }
   </style>
 </head>
@@ -483,7 +692,7 @@
 
   <main class="container">
     <div class="hero">
-      <div class="hero-card">
+      <div class="hero-card anim-fade-up">
         <div class="badge">FnO &amp; Stocks • No Login • Privacy-First</div>
         <h1>Practice Stock &amp; FnO Trading with <span class="accent">Zero Real Risk</span></h1>
         <p class="hero-lead">
@@ -497,8 +706,46 @@
           <a class="btn btn-secondary" href="#privacy">Privacy Policy</a>
         </div>
 
-        <div class="banner-frame">
-          <img src="assets/banner.png" alt="PaperTrade Virtual Margin and Completed Order Ledger Banner" />
+        <!-- Interactive Full-Photo Slider -->
+        <div class="slider-shell" id="showcase-slider">
+          <div class="slider-viewport">
+            <div class="slider-track" id="slider-track">
+              <div class="slide">
+                <img src="assets/banner.png" alt="PaperTrade Virtual Margin and Completed Order Ledger Banner" />
+                <div class="slide-caption">Learn Trading, Zero Risk • ₹5,00,000 Virtual Cash</div>
+              </div>
+              <div class="slide">
+                <img src="assets/explore.webp" alt="PaperTrade Explore NSE Stocks and Indices" />
+                <div class="slide-caption">Explore NSE Stocks, Sensex, Nifty 50 &amp; Indices</div>
+              </div>
+              <div class="slide">
+                <img src="assets/gainers.webp" alt="PaperTrade Top Gainers and Market Movers" />
+                <div class="slide-caption">Top Gainers, Top Losers &amp; Live Volume</div>
+              </div>
+              <div class="slide">
+                <img src="assets/chart.webp" alt="PaperTrade Graph and Candlestick Chart" />
+                <div class="slide-caption">Interactive Graph &amp; Candlestick Charts (1D, 1W, 1M, 1Y)</div>
+              </div>
+              <div class="slide">
+                <img src="assets/depth.webp" alt="PaperTrade Market Depth and Buy Sell Controls" />
+                <div class="slide-caption">Market Depth, 52W Stats &amp; Buy (Long) / Sell (Short)</div>
+              </div>
+              <div class="slide">
+                <img src="assets/holdings.webp" alt="PaperTrade Holdings and Positions" />
+                <div class="slide-caption">Holdings, Active Positions &amp; Unrealized P&amp;L</div>
+              </div>
+              <div class="slide">
+                <img src="assets/wallet.webp" alt="PaperTrade Virtual Cash Wallet and Order History" />
+                <div class="slide-caption">Virtual Wallet, Order Ledger &amp; Rewarded Top-Ups</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slider-controls">
+            <button type="button" class="slider-btn" id="prev-slide" aria-label="Previous screenshot">← Prev</button>
+            <div class="slider-dots" id="slider-dots" role="tablist" aria-label="Slide selector"></div>
+            <button type="button" class="slider-btn" id="next-slide" aria-label="Next screenshot">Next →</button>
+          </div>
         </div>
 
         <div class="stats-grid">
@@ -523,7 +770,7 @@
     </div>
 
     <section id="features">
-      <div class="section-card">
+      <div class="section-card reveal">
         <div class="section-header">
           <h2>App Features</h2>
           <p class="section-sub">Explore equities, FnO, interactive charts, market depth, holdings, and virtual margin
@@ -531,32 +778,40 @@
         </div>
 
         <div class="features-grid">
-          <div class="feature-item">
-            <img class="shot-img" src="assets/explore.webp" alt="PaperTrade Explore NSE Stocks and Indices" />
+          <div class="feature-item reveal">
+            <div class="shot-frame">
+              <img class="shot-img" src="assets/explore.webp" alt="PaperTrade Explore NSE Stocks and Indices" />
+            </div>
             <span class="pill pill-green">FnO &amp; Stocks</span>
             <h3>Live NSE Stock &amp; Index Tracking</h3>
             <p>Search NSE stocks and FnO instruments, track Sensex, Nifty 50, and Nifty Bank, and browse Nifty 50, Top
               Gainers, Top Losers, and My Watchlist with live volume and percentage changes.</p>
           </div>
 
-          <div class="feature-item">
-            <img class="shot-img" src="assets/gainers.webp" alt="PaperTrade Top Gainers and Market Movers" />
+          <div class="feature-item reveal">
+            <div class="shot-frame">
+              <img class="shot-img" src="assets/gainers.webp" alt="PaperTrade Top Gainers and Market Movers" />
+            </div>
             <span class="pill pill-green">Market Movers</span>
             <h3>Top Gainers, Losers &amp; Watchlists</h3>
             <p>Spot fast-moving NSE stocks across Top Gainers and Top Losers with real-time price updates, volume
               figures, and percentage gains.</p>
           </div>
 
-          <div class="feature-item">
-            <img class="shot-img" src="assets/chart.webp" alt="PaperTrade Graph and Candlestick Chart" />
+          <div class="feature-item reveal">
+            <div class="shot-frame">
+              <img class="shot-img" src="assets/chart.webp" alt="PaperTrade Graph and Candlestick Chart" />
+            </div>
             <span class="pill pill-green">Interactive Charts</span>
             <h3>Graph &amp; Candlestick Views</h3>
             <p>Toggle between Graph and Candlestick views across 1D, 1W, 1M, and 1Y timeframes with interactive price
               markers and live market timestamps.</p>
           </div>
 
-          <div class="feature-item">
-            <img class="shot-img" src="assets/depth.webp" alt="PaperTrade Market Depth and Buy Sell Controls" />
+          <div class="feature-item reveal">
+            <div class="shot-frame">
+              <img class="shot-img" src="assets/depth.webp" alt="PaperTrade Market Depth and Buy Sell Controls" />
+            </div>
             <span class="pill pill-neutral">Order Execution</span>
             <h3>Buy (Long) &amp; Sell (Short) + Market Depth</h3>
             <p>Practice both long and short trades alongside live Bid/Ask Market Depth, Open, Prev. Close, Day's
@@ -567,16 +822,20 @@
             </div>
           </div>
 
-          <div class="feature-item">
-            <img class="shot-img" src="assets/holdings.webp" alt="PaperTrade Holdings and Positions" />
+          <div class="feature-item reveal">
+            <div class="shot-frame">
+              <img class="shot-img" src="assets/holdings.webp" alt="PaperTrade Holdings and Positions" />
+            </div>
             <span class="pill pill-green">Portfolio</span>
             <h3>Holdings, Positions &amp; Unrealized P&amp;L</h3>
             <p>Track active positions, quantity, average price, LTP, invested margin, and real-time unrealized P&amp;L,
               and exit positions whenever you choose.</p>
           </div>
 
-          <div class="feature-item">
-            <img class="shot-img" src="assets/wallet.webp" alt="PaperTrade Virtual Cash Wallet and Order History" />
+          <div class="feature-item reveal">
+            <div class="shot-frame">
+              <img class="shot-img" src="assets/wallet.webp" alt="PaperTrade Virtual Cash Wallet and Order History" />
+            </div>
             <span class="pill pill-green">Virtual Wallet</span>
             <h3>₹5,00,000 Virtual Cash &amp; Order Ledger</h3>
             <p>Manage your available virtual cash, view your transaction &amp; margin-locked order history across All,
@@ -584,7 +843,7 @@
           </div>
         </div>
 
-        <div class="disclaimer">
+        <div class="disclaimer reveal">
           <strong>Disclaimer:</strong> Content in PaperTrade is not financial advice. All virtual cash, margin balances,
           orders, and profits/losses are strictly simulated for learning and practice.
         </div>
@@ -592,7 +851,7 @@
     </section>
 
     <section id="privacy">
-      <div class="section-card">
+      <div class="section-card reveal">
         <div class="section-header">
           <h2>Privacy Policy</h2>
           <p class="section-sub">Effective Date: December 16, 2026 • Privacy-First, No Account Required</p>
@@ -630,7 +889,7 @@
     </section>
 
     <section id="app-info">
-      <div class="section-card">
+      <div class="section-card reveal">
         <div class="section-header">
           <h2>App &amp; Verification Info</h2>
           <p class="section-sub">Official Play Store listing and domain verification paths for PaperTrade.</p>
@@ -662,6 +921,107 @@
   <footer>
     <p>&copy; 2026 Adu's Lab • PaperTrade</p>
   </footer>
+
+  <script>
+    (function () {
+      const track = document.getElementById("slider-track");
+      const slides = track ? Array.from(track.children) : [];
+      const dotsContainer = document.getElementById("slider-dots");
+      const prevBtn = document.getElementById("prev-slide");
+      const nextBtn = document.getElementById("next-slide");
+      const sliderShell = document.getElementById("showcase-slider");
+
+      let currentIndex = 0;
+      let autoTimer = null;
+
+      function updateSlider(index) {
+        if (!slides.length) return;
+        currentIndex = (index + slides.length) % slides.length;
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+        if (dotsContainer) {
+          Array.from(dotsContainer.children).forEach((dot, idx) => {
+            dot.classList.toggle("active", idx === currentIndex);
+            dot.setAttribute("aria-selected", idx === currentIndex ? "true" : "false");
+          });
+        }
+      }
+
+      if (dotsContainer && slides.length) {
+        slides.forEach((_, idx) => {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "dot-btn" + (idx === 0 ? " active" : "");
+          dot.setAttribute("role", "tab");
+          dot.setAttribute("aria-label", `Go to slide ${idx + 1}`);
+          dot.setAttribute("aria-selected", idx === 0 ? "true" : "false");
+          dot.addEventListener("click", () => {
+            updateSlider(idx);
+            restartAutoPlay();
+          });
+          dotsContainer.appendChild(dot);
+        });
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener("click", () => {
+          updateSlider(currentIndex - 1);
+          restartAutoPlay();
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          updateSlider(currentIndex + 1);
+          restartAutoPlay();
+        });
+      }
+
+      function startAutoPlay() {
+        stopAutoPlay();
+        autoTimer = setInterval(() => {
+          updateSlider(currentIndex + 1);
+        }, 4200);
+      }
+
+      function stopAutoPlay() {
+        if (autoTimer) {
+          clearInterval(autoTimer);
+          autoTimer = null;
+        }
+      }
+
+      function restartAutoPlay() {
+        startAutoPlay();
+      }
+
+      if (sliderShell) {
+        sliderShell.addEventListener("mouseenter", stopAutoPlay);
+        sliderShell.addEventListener("mouseleave", startAutoPlay);
+      }
+
+      startAutoPlay();
+
+      // Scroll reveal animation
+      const revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window && revealEls.length) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      }
+    })();
+  </script>
 
 </body>
 
