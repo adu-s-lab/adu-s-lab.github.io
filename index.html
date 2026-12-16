@@ -3,206 +3,459 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="PaperTrade by Adu's Lab - Privacy-first, no-login virtual stock and market paper trading simulator." />
+  <meta name="description" content="Introducing PaperTrade – Practice stock market trading with virtual money, track stocks, and learn trading without risking real money!" />
   <title>PaperTrade | Adu's Lab</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-alt: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #10b981;
-      --accent-hover: #059669;
-      --border: #334155;
+      --bg: #F1F3F5;
+      --surface: #FFFFFF;
+      --surface-muted: #F8F9FA;
+      --border: #E9ECEF;
+      --text: #1E2232;
+      --muted: #7C7E8C;
+      --primary: #00D09C;
+      --primary-dark: #00B386;
+      --primary-soft: #E5FAF5;
+      --danger: #EB5B3C;
+      --danger-dark: #D64829;
+      --danger-soft: #FDECE8;
+
+      --sp-xs: 4px;
+      --sp-sm: 8px;
+      --sp-md: 12px;
+      --sp-lg: 16px;
+      --sp-xl: 20px;
+      --sp-xxl: 24px;
+
+      --r-sm: 8px;
+      --r-md: 12px;
+      --r-lg: 16px;
+      --r-xl: 24px;
+      --r-pill: 999px;
     }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
+
     a {
-      color: var(--accent);
+      color: var(--primary-dark);
       text-decoration: none;
+      font-weight: 500;
     }
+
     a:hover {
       text-decoration: underline;
     }
+
     header {
+      background: rgba(255, 255, 255, 0.94);
       border-bottom: 1px solid var(--border);
-      background: rgba(11, 17, 32, 0.9);
       position: sticky;
       top: 0;
-      backdrop-filter: blur(8px);
-      z-index: 10;
+      backdrop-filter: blur(10px);
+      z-index: 20;
     }
+
     .nav {
-      max-width: 1040px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 1rem 1.5rem;
+      padding: var(--sp-md) var(--sp-lg);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: var(--sp-lg);
+      flex-wrap: wrap;
     }
+
     .brand {
-      font-weight: 700;
-      font-size: 1.2rem;
-      color: var(--text);
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: var(--sp-md);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
     }
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-      display: inline-block;
+
+    .brand-sub {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
     }
+
+    .app-icon-img {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--r-md);
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--primary-soft);
+    }
+
     .nav-links {
       display: flex;
-      gap: 1.5rem;
-      font-size: 0.95rem;
+      align-items: center;
+      gap: var(--sp-xl);
+      font-size: 0.92rem;
     }
+
     .nav-links a {
       color: var(--muted);
     }
+
     .nav-links a:hover {
       color: var(--text);
       text-decoration: none;
     }
+
     .container {
-      max-width: 1040px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 0 1.5rem;
+      padding: 0 var(--sp-lg);
     }
+
     .hero {
-      padding: 5rem 0 4rem;
+      padding: var(--sp-xxl) 0;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: clamp(var(--sp-xl), 5vw, 40px);
       text-align: center;
+      box-shadow: 0 6px 24px rgba(30, 34, 50, 0.04);
     }
+
     .badge {
-      display: inline-block;
-      padding: 0.3rem 0.85rem;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.12);
-      color: var(--accent);
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 1.25rem;
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-sm);
+      padding: 6px var(--sp-lg);
+      border-radius: var(--r-pill);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: var(--sp-lg);
     }
+
     h1 {
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      line-height: 1.15;
-      margin-bottom: 1.25rem;
-      letter-spacing: -0.02em;
+      font-size: clamp(1.9rem, 4.5vw, 3rem);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      margin-bottom: var(--sp-lg);
     }
-    .hero p {
-      max-width: 640px;
-      margin: 0 auto 2rem;
+
+    h1 .accent {
+      color: var(--primary-dark);
+    }
+
+    .hero-lead {
+      max-width: 690px;
+      margin: 0 auto var(--sp-xl);
       color: var(--muted);
-      font-size: 1.1rem;
+      font-size: 1.05rem;
     }
+
+    .hero-lead strong {
+      color: var(--text);
+    }
+
     .cta-group {
       display: flex;
       justify-content: center;
-      gap: 1rem;
+      align-items: center;
+      gap: var(--sp-md);
       flex-wrap: wrap;
+      margin-bottom: var(--sp-xxl);
     }
+
     .btn {
-      display: inline-block;
-      padding: 0.85rem 1.75rem;
-      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--sp-md) var(--sp-xl);
+      border-radius: var(--r-md);
       font-weight: 600;
-      font-size: 1rem;
-      transition: background 0.2s;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      transition: background-color 0.18s ease, transform 0.15s ease;
     }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
     .btn-primary {
-      background: var(--accent);
-      color: #052e16;
+      background: var(--primary);
+      color: var(--surface);
     }
+
     .btn-primary:hover {
-      background: var(--accent-hover);
-      text-decoration: none;
+      background: var(--primary-dark);
     }
+
     .btn-secondary {
-      background: var(--surface-alt);
+      background: var(--surface-muted);
       color: var(--text);
-      border: 1px solid var(--border);
+      border-color: var(--border);
     }
+
     .btn-secondary:hover {
-      background: #273549;
-      text-decoration: none;
+      background: var(--bg);
     }
+
+    .banner-frame {
+      margin-bottom: var(--sp-xxl);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+    }
+
+    .banner-frame img {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--sp-md);
+      text-align: left;
+    }
+
+    .stat-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: var(--sp-lg);
+    }
+
+    .stat-value {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: var(--sp-xs);
+    }
+
+    .stat-value.gain {
+      color: var(--primary-dark);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
     section {
-      padding: 3.5rem 0;
-      border-top: 1px solid var(--border);
+      padding: var(--sp-lg) 0 var(--sp-xxl);
     }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: clamp(var(--sp-xl), 4vw, 32px);
+      box-shadow: 0 4px 18px rgba(30, 34, 50, 0.03);
+    }
+
+    .section-header {
+      margin-bottom: var(--sp-xl);
+    }
+
     h2 {
-      font-size: 1.75rem;
-      margin-bottom: 0.75rem;
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 6px;
     }
+
     .section-sub {
       color: var(--muted);
-      margin-bottom: 2rem;
+      font-size: 0.98rem;
     }
-    .grid {
+
+    .features-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: var(--sp-lg);
     }
-    .card {
-      background: var(--surface);
+
+    .feature-item {
+      background: var(--surface-muted);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
+      border-radius: var(--r-lg);
+      padding: var(--sp-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-sm);
     }
-    .card h3 {
-      font-size: 1.1rem;
-      margin-bottom: 0.5rem;
+
+    .shot-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-bottom: var(--sp-xs);
+    }
+
+    .pill {
+      align-self: flex-start;
+      padding: var(--sp-xs) 10px;
+      border-radius: var(--r-pill);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .pill-green {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .pill-neutral {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .feature-item h3 {
+      font-size: 1.08rem;
       color: var(--text);
     }
-    .card p {
+
+    .feature-item p {
+      font-size: 0.92rem;
       color: var(--muted);
-      font-size: 0.95rem;
     }
-    .policy-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2rem;
-      color: var(--muted);
-      font-size: 0.95rem;
+
+    .side-chips {
+      display: flex;
+      gap: var(--sp-sm);
+      flex-wrap: wrap;
+      margin-top: var(--sp-xs);
     }
-    .policy-box h3 {
-      color: var(--text);
-      margin: 1.25rem 0 0.4rem;
-      font-size: 1.05rem;
+
+    .chip-long {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: var(--sp-xs) 10px;
+      border-radius: var(--r-sm);
     }
-    .policy-box h3:first-child {
-      margin-top: 0;
+
+    .chip-short {
+      background: var(--danger-soft);
+      color: var(--danger-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: var(--sp-xs) 10px;
+      border-radius: var(--r-sm);
     }
+
     .disclaimer {
-      margin-top: 1.5rem;
-      padding: 1rem 1.25rem;
-      border-left: 3px solid #f59e0b;
-      background: rgba(245, 158, 11, 0.08);
-      color: #fde68a;
-      border-radius: 0 8px 8px 0;
+      margin-top: var(--sp-xl);
+      background: var(--danger-soft);
+      border: 1px solid rgba(235, 91, 60, 0.25);
+      border-left: 4px solid var(--danger);
+      border-radius: var(--r-md);
+      padding: var(--sp-lg);
+      color: var(--text);
       font-size: 0.9rem;
     }
+
+    .disclaimer strong {
+      color: var(--danger-dark);
+    }
+
+    .policy-list {
+      display: grid;
+      gap: var(--sp-md);
+    }
+
+    .policy-block {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: var(--sp-lg);
+    }
+
+    .policy-block h3 {
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .policy-block p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .policy-block code {
+      background: var(--bg);
+      color: var(--text);
+      padding: 2px 6px;
+      border-radius: var(--r-sm);
+      font-size: 0.85rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--sp-md);
+    }
+
+    .info-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: var(--sp-lg);
+    }
+
+    .info-box span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: var(--sp-xs);
+    }
+
+    .info-box strong,
+    .info-box code {
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
     footer {
-      border-top: 1px solid var(--border);
-      padding: 2.5rem 0;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: var(--sp-lg) var(--sp-lg) var(--sp-xxl);
       text-align: center;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
   </style>
 </head>
@@ -210,98 +463,181 @@
 
   <header>
     <div class="nav">
-      <div class="brand"><span class="brand-dot"></span> PaperTrade <span style="color: var(--muted); font-weight: 400; font-size: 0.95rem;">by Adu's Lab</span></div>
+      <div class="brand">
+        <img class="app-icon-img" src="assets/icon.png" alt="PaperTrade Icon" />
+        <div>
+          PaperTrade <span class="brand-sub">by Adu's Lab</span>
+        </div>
+      </div>
       <nav class="nav-links">
         <a href="#features">Features</a>
         <a href="#privacy">Privacy Policy</a>
-        <a href="#support">App Info</a>
+        <a href="#app-info">App Info</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
     <div class="hero">
-      <span class="badge">Privacy-First • No Login Required</span>
-      <h1>Practice Trading Markets Without Risking Real Money</h1>
-      <p>
-        PaperTrade lets you jump straight into virtual trading with zero sign-ups, zero personal data collection, and 100% simulated funds.
-      </p>
-      <div class="cta-group">
-        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.aduslab.papertrade&hl=en_IN" target="_blank" rel="noopener">Get it on Google Play</a>
-        <a class="btn btn-secondary" href="#privacy">Privacy Policy</a>
+      <div class="hero-card">
+        <div class="badge">FnO &amp; Stocks • No Login • Privacy-First</div>
+        <h1>Practice Stock &amp; FnO Trading with <span class="accent">Zero Real Risk</span></h1>
+        <p class="hero-lead">
+          Introducing <strong>PaperTrade</strong> – Practice stock market trading with virtual money, track stocks, and learn trading without risking real money!
+        </p>
+        <div class="cta-group">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.aduslab.papertrade&hl=en_IN" target="_blank" rel="noopener">Get it on Google Play</a>
+          <a class="btn btn-secondary" href="#privacy">Privacy Policy</a>
+        </div>
+
+        <div class="banner-frame">
+          <img src="assets/banner.png" alt="PaperTrade Virtual Margin and Completed Order Ledger Banner" />
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-value gain">₹5,00,000</div>
+            <div class="stat-label">Starting Virtual Cash &amp; Margin</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value">FnO &amp; Stocks</div>
+            <div class="stat-label">NSE Live Prices, Sensex &amp; Indices</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value">Interactive Charts</div>
+            <div class="stat-label">Graph &amp; Candlestick + Market Depth</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value">100% Private</div>
+            <div class="stat-label">No Login • Zero User Data Collected</div>
+          </div>
+        </div>
       </div>
     </div>
 
     <section id="features">
-      <h2>Built for Strategy &amp; Privacy</h2>
-      <p class="section-sub">Start practicing immediately—no account creation, phone number, or email required.</p>
-      <div class="grid">
-        <div class="card">
-          <h3>Instant Access, No Login</h3>
-          <p>Open the app and start trading immediately. Your virtual portfolio and trade history stay locally on your device.</p>
+      <div class="section-card">
+        <div class="section-header">
+          <h2>App Features</h2>
+          <p class="section-sub">Explore equities, FnO, interactive charts, market depth, holdings, and virtual margin tools built into PaperTrade.</p>
         </div>
-        <div class="card">
-          <h3>Virtual Portfolio &amp; P&amp;L</h3>
-          <p>Start with simulated capital, place virtual buy/sell orders, and track real-time performance risk-free.</p>
-        </div>
-        <div class="card">
-          <h3>Watchlists &amp; Trade Book</h3>
-          <p>Follow market movements and review your complete order history to refine entries, exits, and risk management.</p>
-        </div>
-        <div class="card">
-          <h3>Privacy-First Design</h3>
-          <p>We do not collect personal information, names, phone numbers, or financial credentials—ever.</p>
-        </div>
-      </div>
 
-      <div class="disclaimer">
-        <strong>Educational Disclaimer:</strong> PaperTrade is a virtual paper-trading simulator created strictly for educational and practice purposes. All balances, orders, and profits/losses are simulated and do not involve real money or investment advice.
+        <div class="features-grid">
+          <div class="feature-item">
+            <img class="shot-img" src="assets/explore.jpg" alt="PaperTrade Explore NSE Stocks and Indices" />
+            <span class="pill pill-green">FnO &amp; Stocks</span>
+            <h3>Live NSE Stock &amp; Index Tracking</h3>
+            <p>Search NSE stocks and FnO instruments, track Sensex, Nifty 50, and Nifty Bank, and browse Nifty 50, Top Gainers, Top Losers, and My Watchlist with live volume and percentage changes.</p>
+          </div>
+
+          <div class="feature-item">
+            <img class="shot-img" src="assets/gainers.jpg" alt="PaperTrade Top Gainers and Market Movers" />
+            <span class="pill pill-green">Market Movers</span>
+            <h3>Top Gainers, Losers &amp; Watchlists</h3>
+            <p>Spot fast-moving NSE stocks across Top Gainers and Top Losers with real-time price updates, volume figures, and percentage gains.</p>
+          </div>
+
+          <div class="feature-item">
+            <img class="shot-img" src="assets/chart.jpg" alt="PaperTrade Graph and Candlestick Chart" />
+            <span class="pill pill-green">Interactive Charts</span>
+            <h3>Graph &amp; Candlestick Views</h3>
+            <p>Toggle between Graph and Candlestick views across 1D, 1W, 1M, and 1Y timeframes with interactive price markers and live market timestamps.</p>
+          </div>
+
+          <div class="feature-item">
+            <img class="shot-img" src="assets/depth.jpg" alt="PaperTrade Market Depth and Buy Sell Controls" />
+            <span class="pill pill-neutral">Order Execution</span>
+            <h3>Buy (Long) &amp; Sell (Short) + Market Depth</h3>
+            <p>Practice both long and short trades alongside live Bid/Ask Market Depth, Open, Prev. Close, Day's High/Low, 52-Week High/Low, and Upper Band stats.</p>
+            <div class="side-chips">
+              <span class="chip-long">BUY (Long)</span>
+              <span class="chip-short">SELL (Short)</span>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <img class="shot-img" src="assets/holdings.jpg" alt="PaperTrade Holdings and Positions" />
+            <span class="pill pill-green">Portfolio</span>
+            <h3>Holdings, Positions &amp; Unrealized P&amp;L</h3>
+            <p>Track active positions, quantity, average price, LTP, invested margin, and real-time unrealized P&amp;L, and exit positions whenever you choose.</p>
+          </div>
+
+          <div class="feature-item">
+            <img class="shot-img" src="assets/wallet.jpg" alt="PaperTrade Virtual Cash Wallet and Order History" />
+            <span class="pill pill-green">Virtual Wallet</span>
+            <h3>₹5,00,000 Virtual Cash &amp; Order Ledger</h3>
+            <p>Manage your available virtual cash, view your transaction &amp; margin-locked order history across All, Trades, and Ads, top up +₹1,00,000 via rewarded ads, or reset to ₹5,00,000.</p>
+          </div>
+        </div>
+
+        <div class="disclaimer">
+          <strong>Disclaimer:</strong> Content in PaperTrade is not financial advice. All virtual cash, margin balances, orders, and profits/losses are strictly simulated for learning and practice.
+        </div>
       </div>
     </section>
 
     <section id="privacy">
-      <h2>Privacy Policy</h2>
-      <p class="section-sub">Effective Date: December 16, 2026</p>
-      <div class="policy-box">
-        <h3>1. Privacy-First Commitment</h3>
-        <p>Adu's Lab ("we", "our", or "us") built <strong>PaperTrade</strong> (<code>com.aduslab.papertrade</code>) with privacy at its core. The app requires <strong>no registration or login</strong>, and we do not collect, store, or sell any personal user data.</p>
+      <div class="section-card">
+        <div class="section-header">
+          <h2>Privacy Policy</h2>
+          <p class="section-sub">Effective Date: December 16, 2026 • Privacy-First, No Account Required</p>
+        </div>
 
-        <h3>2. Local-Only App Data</h3>
-        <p>All your simulated portfolio balances, watchlists, and virtual trade records are stored locally on your device. Because we do not operate user accounts or cloud databases for personal profiles, you have full control over your data—clearing the app's storage or uninstalling the app permanently erases your local trading data.</p>
+        <div class="policy-list">
+          <div class="policy-block">
+            <h3>1. Privacy-First &amp; No Login</h3>
+            <p>Adu's Lab ("we", "our", or "us") built <strong>PaperTrade</strong> (<code>com.aduslab.papertrade</code>) so you can practice trading with no login or account registration. We do not collect, store, or sell personal user data.</p>
+          </div>
 
-        <h3>3. Advertising (Google AdMob)</h3>
-        <p>To keep PaperTrade free to use, the app displays advertisements served by <strong>Google AdMob</strong>. While Adu's Lab does not collect personal data directly, Google AdMob and its certified ad partners may automatically collect limited device signals (such as your device's Advertising ID, IP address, app interaction events, and crash/performance diagnostics) to serve, personalize, and measure ads. You can reset or limit ad personalization anytime through your Android device's <strong>Settings &gt; Google &gt; Ads</strong> menu.</p>
+          <div class="policy-block">
+            <h3>2. Local Device Storage</h3>
+            <p>Your virtual cash balance, watchlists, open positions, and trade ledger are stored locally on your device. Clearing app data or uninstalling PaperTrade removes your local simulation data.</p>
+          </div>
 
-        <h3>4. No Financial or Sensitive Information</h3>
-        <p>PaperTrade does not request or process bank account details, payment cards, brokerage logins, government IDs, or real-money deposits.</p>
+          <div class="policy-block">
+            <h3>3. Advertisements (Google AdMob)</h3>
+            <p>PaperTrade uses advertisements (including optional rewarded ads for virtual cash top-ups) served through Google AdMob to support the app. Adu's Lab does not collect personal data directly, while Google AdMob may process device advertising IDs, IP addresses, and ad/diagnostic signals under Google's ad policies. Manage ad preferences anytime in your Android device settings.</p>
+          </div>
 
-        <h3>5. Children's Privacy</h3>
-        <p>PaperTrade is an educational market simulator and does not knowingly collect personal information from children under the age of 13.</p>
-
-        <h3>6. Policy Updates</h3>
-        <p>Any updates to this Privacy Policy will be published directly on this page with an updated effective date.</p>
+          <div class="policy-block">
+            <h3>4. No Real Money or Financial Credentials</h3>
+            <p>PaperTrade never asks for real-money deposits, bank accounts, UPI IDs, cards, or brokerage credentials.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="support">
-      <h2>Developer &amp; App Verification</h2>
-      <p class="section-sub">Official listing and verification details for PaperTrade.</p>
-      <div class="card">
-        <h3>Application Details</h3>
-        <p>
-          <strong>Developer:</strong> Adu's Lab<br />
-          <strong>Package ID:</strong> <code>com.aduslab.papertrade</code><br />
-          <strong>Official Store Listing:</strong> <a href="https://play.google.com/store/apps/details?id=com.aduslab.papertrade&hl=en_IN" target="_blank" rel="noopener">PaperTrade on Google Play</a><br />
-          <strong>App-ads.txt Verification:</strong> <a href="/app-ads.txt">/app-ads.txt</a>
-        </p>
+    <section id="app-info">
+      <div class="section-card">
+        <div class="section-header">
+          <h2>App &amp; Verification Info</h2>
+          <p class="section-sub">Official Play Store listing and domain verification paths for PaperTrade.</p>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-box">
+            <span>Developer</span>
+            <strong>Adu's Lab</strong>
+          </div>
+          <div class="info-box">
+            <span>Package Name</span>
+            <code>com.aduslab.papertrade</code>
+          </div>
+          <div class="info-box">
+            <span>Google Play Store</span>
+            <a href="https://play.google.com/store/apps/details?id=com.aduslab.papertrade&hl=en_IN" target="_blank" rel="noopener">Open Play Listing</a>
+          </div>
+          <div class="info-box">
+            <span>AdMob Verification</span>
+            <a href="/app-ads.txt">/app-ads.txt</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container">
-      <p>&copy; 2026 Adu's Lab. All rights reserved.</p>
-    </div>
+    <p>&copy; 2026 Adu's Lab • PaperTrade</p>
   </footer>
 
 </body>
