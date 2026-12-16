@@ -35,6 +35,9 @@
       --r-lg: 16px;
       --r-xl: 24px;
       --r-pill: 999px;
+
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -66,39 +69,120 @@
       text-decoration: underline;
     }
 
-    @keyframes fadeUp {
-      from {
+    /* High-Energy Load Keyframes */
+    @keyframes springPopIn {
+      0% {
         opacity: 0;
-        transform: translateY(18px);
+        transform: translateY(28px) scale(0.9);
       }
-      to {
+      65% {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(-5px) scale(1.02);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes textSlideSnap {
+      0% {
+        opacity: 0;
+        transform: translateY(22px) skewY(2deg);
+        filter: blur(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) skewY(0deg);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes cardDropSpring {
+      0% {
+        opacity: 0;
+        transform: translateY(34px) scale(0.92) rotate(-1.5deg);
+      }
+      70% {
+        opacity: 1;
+        transform: translateY(-6px) scale(1.02) rotate(0.6deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes imageZoomSpinIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.84) rotate(-4deg);
+      }
+      70% {
+        opacity: 1;
+        transform: scale(1.03) rotate(1deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes floatBob {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    @keyframes badgeGlowPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(0, 208, 156, 0.35);
+      }
+      50% {
+        box-shadow: 0 0 0 8px rgba(0, 208, 156, 0);
       }
     }
 
     @keyframes pulseSoft {
       0%, 100% {
-        box-shadow: 0 4px 14px rgba(0, 208, 156, 0.22);
+        box-shadow: 0 4px 16px rgba(0, 208, 156, 0.28);
       }
       50% {
-        box-shadow: 0 6px 22px rgba(0, 208, 156, 0.36);
+        box-shadow: 0 8px 26px rgba(0, 208, 156, 0.45);
       }
     }
 
-    .anim-fade-up {
-      animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    .load-text {
+      opacity: 0;
+      animation: textSlideSnap 0.65s var(--ease-smooth) forwards;
+      animation-delay: calc(var(--d, 0) * 90ms);
+    }
+
+    .load-card {
+      opacity: 0;
+      animation: cardDropSpring 0.72s var(--ease-spring) forwards;
+      animation-delay: calc(var(--d, 0) * 95ms);
+    }
+
+    .load-img {
+      opacity: 0;
+      animation: imageZoomSpinIn 0.8s var(--ease-spring) forwards;
+      animation-delay: calc(var(--d, 0) * 110ms);
     }
 
     .reveal {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(26px) scale(0.96);
+      transition: opacity 0.55s var(--ease-smooth), transform 0.65s var(--ease-spring);
+      transition-delay: calc(var(--d, 0) * 75ms);
     }
 
     .reveal.is-visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
     }
 
     header {
@@ -108,6 +192,7 @@
       top: 0;
       backdrop-filter: blur(10px);
       z-index: 20;
+      animation: springPopIn 0.55s var(--ease-spring) both;
     }
 
     .nav {
@@ -143,11 +228,12 @@
       object-fit: contain;
       border: 1px solid var(--border);
       background: var(--primary-soft);
-      transition: transform 0.25s ease;
+      animation: imageZoomSpinIn 0.7s var(--ease-spring) both, floatBob 3.4s ease-in-out 0.8s infinite;
+      transition: transform 0.25s var(--ease-spring);
     }
 
     .brand:hover .app-icon-img {
-      transform: scale(1.06) rotate(-2deg);
+      transform: scale(1.14) rotate(-8deg);
     }
 
     .nav-links {
@@ -160,7 +246,7 @@
     .nav-links a {
       color: var(--muted);
       position: relative;
-      transition: color 0.2s ease;
+      transition: color 0.2s ease, transform 0.2s var(--ease-spring);
     }
 
     .nav-links a::after {
@@ -172,12 +258,13 @@
       height: 2px;
       background: var(--primary);
       border-radius: var(--r-pill);
-      transition: width 0.25s ease;
+      transition: width 0.25s var(--ease-spring);
     }
 
     .nav-links a:hover {
       color: var(--text);
       text-decoration: none;
+      transform: translateY(-1px);
     }
 
     .nav-links a:hover::after {
@@ -214,6 +301,7 @@
       font-size: 0.82rem;
       font-weight: 700;
       margin-bottom: var(--sp-lg);
+      animation: springPopIn 0.6s var(--ease-spring) both, badgeGlowPulse 2.4s ease-in-out 0.7s infinite;
     }
 
     h1 {
@@ -226,6 +314,12 @@
 
     h1 .accent {
       color: var(--primary-dark);
+      display: inline-block;
+      transition: transform 0.3s var(--ease-spring);
+    }
+
+    h1:hover .accent {
+      transform: scale(1.04) rotate(-1deg);
     }
 
     .hero-lead {
@@ -258,18 +352,22 @@
       font-size: 0.95rem;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      transition: background-color 0.2s ease, transform 0.28s var(--ease-spring), box-shadow 0.2s ease;
     }
 
     .btn:hover {
-      transform: translateY(-2px);
+      transform: translateY(-3px) scale(1.03);
       text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
     }
 
     .btn-primary {
       background: var(--primary);
       color: var(--surface);
-      animation: pulseSoft 2.8s infinite ease-in-out;
+      animation: springPopIn 0.65s var(--ease-spring) 0.2s both, pulseSoft 2.6s infinite ease-in-out 0.9s;
     }
 
     .btn-primary:hover {
@@ -327,11 +425,11 @@
       max-height: 540px;
       object-fit: contain;
       border-radius: var(--r-md);
-      transition: transform 0.35s ease;
+      transition: transform 0.35s var(--ease-spring);
     }
 
     .slide img:hover {
-      transform: scale(1.015);
+      transform: scale(1.025);
     }
 
     .slide-caption {
@@ -342,6 +440,12 @@
       border: 1px solid var(--border);
       padding: 6px var(--sp-lg);
       border-radius: var(--r-pill);
+      transition: transform 0.25s var(--ease-spring), border-color 0.25s ease;
+    }
+
+    .slide:hover .slide-caption {
+      transform: translateY(-2px);
+      border-color: var(--primary);
     }
 
     .slider-controls {
@@ -362,14 +466,18 @@
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.22s var(--ease-spring);
     }
 
     .slider-btn:hover {
       background: var(--primary-soft);
       border-color: var(--primary);
       color: var(--primary-dark);
-      transform: translateY(-1px);
+      transform: translateY(-2px) scale(1.04);
+    }
+
+    .slider-btn:active {
+      transform: scale(0.95);
     }
 
     .slider-dots {
@@ -387,7 +495,11 @@
       border: none;
       background: #CBD5E1;
       cursor: pointer;
-      transition: width 0.25s ease, background-color 0.25s ease;
+      transition: width 0.3s var(--ease-spring), background-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .dot-btn:hover {
+      transform: scale(1.25);
     }
 
     .dot-btn.active {
@@ -407,13 +519,13 @@
       border: 1px solid var(--border);
       border-radius: var(--r-lg);
       padding: var(--sp-lg);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.3s var(--ease-spring), box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
     .stat-box:hover {
-      transform: translateY(-3px);
+      transform: translateY(-5px) scale(1.02);
       border-color: var(--primary);
-      box-shadow: 0 8px 20px rgba(30, 34, 50, 0.06);
+      box-shadow: 0 10px 24px rgba(30, 34, 50, 0.08);
     }
 
     .stat-value {
@@ -460,6 +572,7 @@
       font-size: 0.98rem;
     }
 
+    /* Text-Only Filled Feature Cards */
     .features-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -467,48 +580,45 @@
     }
 
     .feature-item {
-      background: var(--surface-muted);
-      border: 1px solid var(--border);
       border-radius: var(--r-lg);
       padding: var(--sp-xl);
       display: flex;
       flex-direction: column;
-      gap: var(--sp-sm);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+      justify-content: space-between;
+      gap: var(--sp-md);
+      min-height: 210px;
+      transition: transform 0.32s var(--ease-spring), box-shadow 0.28s ease;
     }
 
     .feature-item:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 24px rgba(30, 34, 50, 0.06);
-      border-color: rgba(0, 208, 156, 0.45);
+      transform: translateY(-6px) scale(1.02) rotate(0.5deg);
+      box-shadow: 0 14px 28px rgba(30, 34, 50, 0.09);
     }
 
-    .shot-frame {
-      width: 100%;
-      background: var(--surface);
+    .fill-mint {
+      background: var(--primary-soft);
+      border: 1px solid rgba(0, 208, 156, 0.32);
+    }
+
+    .fill-coral {
+      background: var(--danger-soft);
+      border: 1px solid rgba(235, 91, 60, 0.28);
+    }
+
+    .fill-slate {
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: var(--r-md);
-      padding: var(--sp-sm);
+    }
+
+    .fill-cream {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+    }
+
+    .feature-top {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      margin-bottom: var(--sp-xs);
-    }
-
-    .shot-img {
-      display: block;
-      width: auto;
-      max-width: 100%;
-      height: auto;
-      max-height: 460px;
-      object-fit: contain;
-      border-radius: var(--r-sm);
-      transition: transform 0.35s ease;
-    }
-
-    .feature-item:hover .shot-img {
-      transform: scale(1.02);
+      flex-direction: column;
+      gap: var(--sp-sm);
     }
 
     .pill {
@@ -518,27 +628,38 @@
       font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.02em;
+      background: var(--surface);
+      transition: transform 0.25s var(--ease-spring);
+    }
+
+    .feature-item:hover .pill {
+      transform: scale(1.07) translateX(2px);
     }
 
     .pill-green {
-      background: var(--primary-soft);
       color: var(--primary-dark);
+      border: 1px solid rgba(0, 179, 134, 0.25);
+    }
+
+    .pill-red {
+      color: var(--danger-dark);
+      border: 1px solid rgba(214, 72, 41, 0.25);
     }
 
     .pill-neutral {
-      background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
     }
 
     .feature-item h3 {
-      font-size: 1.08rem;
+      font-size: 1.1rem;
       color: var(--text);
     }
 
     .feature-item p {
       font-size: 0.92rem;
-      color: var(--muted);
+      color: var(--text);
+      opacity: 0.84;
     }
 
     .side-chips {
@@ -549,21 +670,30 @@
     }
 
     .chip-long {
-      background: var(--primary-soft);
+      background: var(--surface);
       color: var(--primary-dark);
+      border: 1px solid rgba(0, 179, 134, 0.3);
       font-size: 0.78rem;
       font-weight: 700;
       padding: var(--sp-xs) 10px;
       border-radius: var(--r-sm);
+      transition: transform 0.22s var(--ease-spring);
     }
 
     .chip-short {
-      background: var(--danger-soft);
+      background: var(--surface);
       color: var(--danger-dark);
+      border: 1px solid rgba(214, 72, 41, 0.3);
       font-size: 0.78rem;
       font-weight: 700;
       padding: var(--sp-xs) 10px;
       border-radius: var(--r-sm);
+      transition: transform 0.22s var(--ease-spring);
+    }
+
+    .feature-item:hover .chip-long,
+    .feature-item:hover .chip-short {
+      transform: translateY(-2px);
     }
 
     .disclaimer {
@@ -591,12 +721,13 @@
       border: 1px solid var(--border);
       border-radius: var(--r-md);
       padding: var(--sp-lg);
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      transition: border-color 0.2s ease, transform 0.25s var(--ease-spring), box-shadow 0.25s ease;
     }
 
     .policy-block:hover {
       border-color: var(--primary);
-      transform: translateX(3px);
+      transform: translateX(5px);
+      box-shadow: 0 6px 16px rgba(30, 34, 50, 0.05);
     }
 
     .policy-block h3 {
@@ -629,11 +760,11 @@
       border: 1px solid var(--border);
       border-radius: var(--r-md);
       padding: var(--sp-lg);
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.25s var(--ease-spring), border-color 0.2s ease;
     }
 
     .info-box:hover {
-      transform: translateY(-2px);
+      transform: translateY(-4px) scale(1.02);
       border-color: var(--primary);
     }
 
@@ -660,13 +791,18 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .anim-fade-up,
+      .load-text,
+      .load-card,
+      .load-img,
+      .badge,
       .btn-primary,
+      .app-icon-img,
       .reveal {
         animation: none !important;
         transition: none !important;
         opacity: 1 !important;
         transform: none !important;
+        filter: none !important;
       }
     }
   </style>
@@ -678,11 +814,11 @@
     <div class="nav">
       <div class="brand">
         <img class="app-icon-img" src="assets/icon.webp" alt="PaperTrade Icon" />
-        <div>
+        <div class="load-text" style="--d: 0;">
           PaperTrade <span class="brand-sub">by Adu's Lab</span>
         </div>
       </div>
-      <nav class="nav-links">
+      <nav class="nav-links load-text" style="--d: 1;">
         <a href="#features">Features</a>
         <a href="#privacy">Privacy Policy</a>
         <a href="#app-info">App Info</a>
@@ -692,10 +828,10 @@
 
   <main class="container">
     <div class="hero">
-      <div class="hero-card anim-fade-up">
+      <div class="hero-card load-card" style="--d: 0;">
         <div class="badge">FnO &amp; Stocks • No Login • Privacy-First</div>
-        <h1>Practice Stock &amp; FnO Trading with <span class="accent">Zero Real Risk</span></h1>
-        <p class="hero-lead">
+        <h1 class="load-text" style="--d: 1;">Practice Stock &amp; FnO Trading with <span class="accent">Zero Real Risk</span></h1>
+        <p class="hero-lead load-text" style="--d: 2;">
           Introducing <strong>PaperTrade</strong> – Practice stock market trading with virtual money, track stocks, and
           learn trading without risking real money!
         </p>
@@ -703,11 +839,11 @@
           <a class="btn btn-primary"
             href="https://play.google.com/store/apps/details?id=com.aduslab.papertrade&hl=en_IN" target="_blank"
             rel="noopener">Get it on Google Play</a>
-          <a class="btn btn-secondary" href="#privacy">Privacy Policy</a>
+          <a class="btn btn-secondary load-text" style="--d: 3;" href="#privacy">Privacy Policy</a>
         </div>
 
-        <!-- Interactive Full-Photo Slider -->
-        <div class="slider-shell" id="showcase-slider">
+        <!-- Interactive Full-Photo Slider (Kept as-is) -->
+        <div class="slider-shell load-img" id="showcase-slider" style="--d: 2;">
           <div class="slider-viewport">
             <div class="slider-track" id="slider-track">
               <div class="slide">
@@ -749,19 +885,19 @@
         </div>
 
         <div class="stats-grid">
-          <div class="stat-box">
+          <div class="stat-box load-card" style="--d: 1;">
             <div class="stat-value gain">₹5,00,000</div>
             <div class="stat-label">Starting Virtual Cash &amp; Margin</div>
           </div>
-          <div class="stat-box">
+          <div class="stat-box load-card" style="--d: 2;">
             <div class="stat-value">FnO &amp; Stocks</div>
             <div class="stat-label">NSE Live Prices, Sensex &amp; Indices</div>
           </div>
-          <div class="stat-box">
+          <div class="stat-box load-card" style="--d: 3;">
             <div class="stat-value">Interactive Charts</div>
             <div class="stat-label">Graph &amp; Candlestick + Market Depth</div>
           </div>
-          <div class="stat-box">
+          <div class="stat-box load-card" style="--d: 4;">
             <div class="stat-value">100% Private</div>
             <div class="stat-label">No Login • Zero User Data Collected</div>
           </div>
@@ -770,80 +906,74 @@
     </div>
 
     <section id="features">
-      <div class="section-card reveal">
+      <div class="section-card reveal" style="--d: 0;">
         <div class="section-header">
-          <h2>App Features</h2>
-          <p class="section-sub">Explore equities, FnO, interactive charts, market depth, holdings, and virtual margin
+          <h2 class="load-text" style="--d: 0;">App Features</h2>
+          <p class="section-sub load-text" style="--d: 1;">Explore equities, FnO, interactive charts, market depth, holdings, and virtual margin
             tools built into PaperTrade.</p>
         </div>
 
         <div class="features-grid">
-          <div class="feature-item reveal">
-            <div class="shot-frame">
-              <img class="shot-img" src="assets/explore.webp" alt="PaperTrade Explore NSE Stocks and Indices" />
+          <div class="feature-item fill-mint reveal" style="--d: 0;">
+            <div class="feature-top">
+              <span class="pill pill-green">FnO &amp; Stocks</span>
+              <h3>Live NSE Stock &amp; Index Tracking</h3>
+              <p>Search NSE stocks and FnO instruments, track Sensex, Nifty 50, and Nifty Bank, and browse Nifty 50, Top
+                Gainers, Top Losers, and My Watchlist with live volume and percentage changes.</p>
             </div>
-            <span class="pill pill-green">FnO &amp; Stocks</span>
-            <h3>Live NSE Stock &amp; Index Tracking</h3>
-            <p>Search NSE stocks and FnO instruments, track Sensex, Nifty 50, and Nifty Bank, and browse Nifty 50, Top
-              Gainers, Top Losers, and My Watchlist with live volume and percentage changes.</p>
           </div>
 
-          <div class="feature-item reveal">
-            <div class="shot-frame">
-              <img class="shot-img" src="assets/gainers.webp" alt="PaperTrade Top Gainers and Market Movers" />
+          <div class="feature-item fill-slate reveal" style="--d: 1;">
+            <div class="feature-top">
+              <span class="pill pill-neutral">Interactive Charts</span>
+              <h3>Graph &amp; Candlestick Views</h3>
+              <p>Toggle between Graph and Candlestick views across 1D, 1W, 1M, and 1Y timeframes with interactive price
+                markers and live market timestamps.</p>
             </div>
-            <span class="pill pill-green">Market Movers</span>
-            <h3>Top Gainers, Losers &amp; Watchlists</h3>
-            <p>Spot fast-moving NSE stocks across Top Gainers and Top Losers with real-time price updates, volume
-              figures, and percentage gains.</p>
           </div>
 
-          <div class="feature-item reveal">
-            <div class="shot-frame">
-              <img class="shot-img" src="assets/chart.webp" alt="PaperTrade Graph and Candlestick Chart" />
+          <div class="feature-item fill-coral reveal" style="--d: 2;">
+            <div class="feature-top">
+              <span class="pill pill-red">Order Execution</span>
+              <h3>Buy (Long) &amp; Sell (Short) + Market Depth</h3>
+              <p>Practice both long and short trades alongside live Bid/Ask Market Depth, Open, Prev. Close, Day's
+                High/Low, 52-Week High/Low, and Upper Band stats.</p>
             </div>
-            <span class="pill pill-green">Interactive Charts</span>
-            <h3>Graph &amp; Candlestick Views</h3>
-            <p>Toggle between Graph and Candlestick views across 1D, 1W, 1M, and 1Y timeframes with interactive price
-              markers and live market timestamps.</p>
-          </div>
-
-          <div class="feature-item reveal">
-            <div class="shot-frame">
-              <img class="shot-img" src="assets/depth.webp" alt="PaperTrade Market Depth and Buy Sell Controls" />
-            </div>
-            <span class="pill pill-neutral">Order Execution</span>
-            <h3>Buy (Long) &amp; Sell (Short) + Market Depth</h3>
-            <p>Practice both long and short trades alongside live Bid/Ask Market Depth, Open, Prev. Close, Day's
-              High/Low, 52-Week High/Low, and Upper Band stats.</p>
             <div class="side-chips">
               <span class="chip-long">BUY (Long)</span>
               <span class="chip-short">SELL (Short)</span>
             </div>
           </div>
 
-          <div class="feature-item reveal">
-            <div class="shot-frame">
-              <img class="shot-img" src="assets/holdings.webp" alt="PaperTrade Holdings and Positions" />
+          <div class="feature-item fill-cream reveal" style="--d: 3;">
+            <div class="feature-top">
+              <span class="pill pill-green">Portfolio</span>
+              <h3>Holdings, Positions &amp; Unrealized P&amp;L</h3>
+              <p>Track active positions, quantity, average price, LTP, invested margin, and real-time unrealized P&amp;L,
+                and exit positions whenever you choose.</p>
             </div>
-            <span class="pill pill-green">Portfolio</span>
-            <h3>Holdings, Positions &amp; Unrealized P&amp;L</h3>
-            <p>Track active positions, quantity, average price, LTP, invested margin, and real-time unrealized P&amp;L,
-              and exit positions whenever you choose.</p>
           </div>
 
-          <div class="feature-item reveal">
-            <div class="shot-frame">
-              <img class="shot-img" src="assets/wallet.webp" alt="PaperTrade Virtual Cash Wallet and Order History" />
+          <div class="feature-item fill-mint reveal" style="--d: 4;">
+            <div class="feature-top">
+              <span class="pill pill-green">Virtual Wallet</span>
+              <h3>₹5,00,000 Virtual Cash &amp; Order Ledger</h3>
+              <p>Manage your available virtual cash, view your transaction &amp; margin-locked order history across All,
+                Trades, and Ads, top up +₹1,00,000 via rewarded ads, or reset to ₹5,00,000.</p>
             </div>
-            <span class="pill pill-green">Virtual Wallet</span>
-            <h3>₹5,00,000 Virtual Cash &amp; Order Ledger</h3>
-            <p>Manage your available virtual cash, view your transaction &amp; margin-locked order history across All,
-              Trades, and Ads, top up +₹1,00,000 via rewarded ads, or reset to ₹5,00,000.</p>
+          </div>
+
+          <div class="feature-item fill-slate reveal" style="--d: 5;">
+            <div class="feature-top">
+              <span class="pill pill-neutral">Privacy First</span>
+              <h3>No Login Required, Zero Data Collection</h3>
+              <p>Start trading immediately without signing up or sharing personal information. Your virtual portfolio and
+                watchlists stay locally on your device.</p>
+            </div>
           </div>
         </div>
 
-        <div class="disclaimer reveal">
+        <div class="disclaimer reveal" style="--d: 2;">
           <strong>Disclaimer:</strong> Content in PaperTrade is not financial advice. All virtual cash, margin balances,
           orders, and profits/losses are strictly simulated for learning and practice.
         </div>
@@ -851,27 +981,27 @@
     </section>
 
     <section id="privacy">
-      <div class="section-card reveal">
+      <div class="section-card reveal" style="--d: 0;">
         <div class="section-header">
           <h2>Privacy Policy</h2>
           <p class="section-sub">Effective Date: December 16, 2026 • Privacy-First, No Account Required</p>
         </div>
 
         <div class="policy-list">
-          <div class="policy-block">
+          <div class="policy-block reveal" style="--d: 0;">
             <h3>1. Privacy-First &amp; No Login</h3>
             <p>Adu's Lab ("we", "our", or "us") built <strong>PaperTrade</strong> (<code>com.aduslab.papertrade</code>)
               so you can practice trading with no login or account registration. We do not collect, store, or sell
               personal user data.</p>
           </div>
 
-          <div class="policy-block">
+          <div class="policy-block reveal" style="--d: 1;">
             <h3>2. Local Device Storage</h3>
             <p>Your virtual cash balance, watchlists, open positions, and trade ledger are stored locally on your
               device. Clearing app data or uninstalling PaperTrade removes your local simulation data.</p>
           </div>
 
-          <div class="policy-block">
+          <div class="policy-block reveal" style="--d: 2;">
             <h3>3. Advertisements (Google AdMob)</h3>
             <p>PaperTrade uses advertisements (including optional rewarded ads for virtual cash top-ups) served through
               Google AdMob to support the app. Adu's Lab does not collect personal data directly, while Google AdMob may
@@ -879,7 +1009,7 @@
               ad preferences anytime in your Android device settings.</p>
           </div>
 
-          <div class="policy-block">
+          <div class="policy-block reveal" style="--d: 3;">
             <h3>4. No Real Money or Financial Credentials</h3>
             <p>PaperTrade never asks for real-money deposits, bank accounts, UPI IDs, cards, or brokerage credentials.
             </p>
@@ -889,27 +1019,27 @@
     </section>
 
     <section id="app-info">
-      <div class="section-card reveal">
+      <div class="section-card reveal" style="--d: 0;">
         <div class="section-header">
           <h2>App &amp; Verification Info</h2>
           <p class="section-sub">Official Play Store listing and domain verification paths for PaperTrade.</p>
         </div>
 
         <div class="info-grid">
-          <div class="info-box">
+          <div class="info-box reveal" style="--d: 0;">
             <span>Developer</span>
             <strong>Adu's Lab</strong>
           </div>
-          <div class="info-box">
+          <div class="info-box reveal" style="--d: 1;">
             <span>Package Name</span>
             <code>com.aduslab.papertrade</code>
           </div>
-          <div class="info-box">
+          <div class="info-box reveal" style="--d: 2;">
             <span>Google Play Store</span>
             <a href="https://play.google.com/store/apps/details?id=com.aduslab.papertrade&hl=en_IN" target="_blank"
               rel="noopener">Open Play Listing</a>
           </div>
-          <div class="info-box">
+          <div class="info-box reveal" style="--d: 3;">
             <span>AdMob Verification</span>
             <a href="/app-ads.txt">/app-ads.txt</a>
           </div>
@@ -1002,8 +1132,19 @@
 
       startAutoPlay();
 
-      // Scroll reveal animation
-      const revealEls = document.querySelectorAll(".reveal");
+      // Scroll reveal animation with safety fallback so no element stays hidden
+      const revealEls = Array.from(document.querySelectorAll(".reveal"));
+      function revealInView() {
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        revealEls.forEach((el) => {
+          if (el.classList.contains("is-visible")) return;
+          const rect = el.getBoundingClientRect();
+          if (rect.top < vh * 0.94 && rect.bottom > 0) {
+            el.classList.add("is-visible");
+          }
+        });
+      }
+
       if ("IntersectionObserver" in window && revealEls.length) {
         const observer = new IntersectionObserver(
           (entries) => {
@@ -1014,9 +1155,11 @@
               }
             });
           },
-          { threshold: 0.12 }
+          { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
         );
         revealEls.forEach((el) => observer.observe(el));
+        window.addEventListener("scroll", revealInView, { passive: true });
+        setTimeout(revealInView, 350);
       } else {
         revealEls.forEach((el) => el.classList.add("is-visible"));
       }
